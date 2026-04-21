@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewBag.Title = "Logout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css">
+    .centerText {
+        text-align: center;
+        margin-top: 100px;
+        border-color: black;
+        border-style: solid;
+        border-width: 1px;
+        padding: 10px;
+        line-height: 1.5;
+    }
+
+    .bottomPadding {
+        padding-bottom: 5px;
+    }
+</style>
+
+
+<div class="row">
+    <div class="col-md-4">
+        &nbsp;
+    </div>
+    <div class="col-md-3 centerText">
+        <img src="~/Content/Images/warning.gif"/>
+        <span style="color: red">
+            Attention
+        </span>
+        <br/>
+        <span class="TextBold">
+            Plus Loan Credit Check Authorization logout successful
+        </span>
+        <br/>
+        
+        @if (ViewBag.IsWebauth)
+        {
+            <text>
+                Would you like to logout of WebAuth as well?
+                <br /><br />
+                <a href="@ViewBag.WebAuthLogoutURL" > Yes </a >
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="@ViewBag.OSFAWebsiteURL">No</a>
+            </text>
+        }
+        else
+        {
+            <text>
+                <br />
+                <a href="@ViewBag.OSFAWebsiteURL">Return to Scholarships & Financial Aid</a>
+            </text>
+        }
+
+    </div>
+    <div class="col-md-5">
+        &nbsp;
+    </div>
+</div>
+
+<br/><br/><br/>
+
+

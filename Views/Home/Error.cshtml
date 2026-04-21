@@ -1,0 +1,26 @@
+﻿@{
+    ViewBag.Title = "Credit Check Auth Error";
+    Layout = Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="container-fluid formBackground">
+
+    <div class="container formContainer">
+
+        <div class="card-deck-wrapper py-5">
+            <h2>
+                <br/><br/><br/>
+                An error has occurred.
+                <br/><br/>
+                @Html.Raw((string) ViewBag.ErrorMsg)
+                <br/><br/><br/>
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+
+

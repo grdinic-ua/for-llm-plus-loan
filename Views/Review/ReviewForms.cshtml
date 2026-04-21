@@ -1,0 +1,107 @@
+﻿@model IEnumerable<PlusLoanCreditCheckAuth.Models.ViewModels.GridViewModel>
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "ReviewForms";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <!--***********Begin Container for the body of the page***********-->
+    <div class="container-fluid">
+
+        <!--Workflow Grid-->
+        <section>
+
+            <div class="container-fluid" style="margin-bottom: 5px;">
+
+                <div class="card" style="padding: 5px;">
+
+                    <div class="card" style="padding: 5px;">
+
+                        <!--Table Search Bar-->
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                &nbsp;
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <span class="TextSmall">
+                                    <button type="button" id="btnGridView" onclick="GridViewClick();">Show all</button>
+                                </span>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <!--Table-->
+
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            @(Html.Kendo().Grid<PlusLoanCreditCheckAuth.Models.ViewModels.GridViewModel>()
+                                .Name("forms")
+                                .NoRecords("no forms found")
+                                .Columns(columns =>
+                                {
+                                    columns.Template(c => { }).ClientTemplate(
+                                        "<a class='k-button' href='" +
+                                        Url.Action("UpdateAuthorizationForm", "Review") +
+                                        "?strAuthorizationFormId=#= AuthorizationFormId #'" +
+                                        ">view</a>"
+                                    );
+                                    columns.Bound(c => c.AuthorizationFormId).Hidden();
+                                    columns.Bound(c => c.StudentLastName);
+                                    columns.Bound(c => c.StudentFirstName);
+                                    columns.Bound(c => c.EmplId);
+                                    columns.Bound(c => c.BorrowerLastName);
+                                    columns.Bound(c => c.BorrowerFirstName);
+                                    columns.Bound(c => c.StatusDesc);
+                                    columns.Bound(c => c.StatusDate).Format("{0:d}").HeaderHtmlAttributes(new {Style = "overflow: visible; white-space: normal;"});
+                                    columns.Bound(c => c.NoOfDocs);
+                                })
+                                .Pageable(p => { p.PageSizes(new int[] { 5, 10, 15, 20 }); })
+                                .Selectable()
+                                .Sortable()
+                                .Filterable()
+                                .ToolBar(tools => tools.Excel())
+                                .DataSource(datasource => datasource
+                                    .Ajax()
+                                    .Read(read =>
+                                    {
+                                        read.Type(HttpVerbs.Post);
+                                        read.Action("GetAuthorizationFormList", "Review");
+                                    })
+                                )
+                            )
+                        </div>
+
+                    </div>
+                </div>
+
+                <br />
+
+
+            </div>
+            @*</div>*@
+
+        </section>
+
+        <!--***********End Container for the body of the page***********-->
+    </div>
+
+    <br />
+
+
+<script>
+
+    function getDisplayMode() {
+        return { displayMode: $("#DisplayMode").val() };
+    };
+
+
+</script>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Credit Check Authorization";
+    Layout = Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="container-fluid formBackground">
+
+    <div class="container formContainer">
+
+        <div class="card-deck-wrapper py-5">
+            <div class="card-deck">
+                <a class="card card-landing-grid" href="@Url.Action("NetidSignIn", "Home")">
+                    
+                    <h2 class="h3 text-uppercase text-blue30w">I am a Graduate/Professional UA Student</h2>
+                    <p class="card-text">Use this link if you are a current UA student with a Net Id.</p>
+                    <p class="card-link btn-arrow margin-align-bottom">UA Student Netid login</p>
+
+                </a>
+                <a class="card card-landing-grid remove-external-link-icon" href="@Url.Action("GuestSignIn", "Home")">
+
+                    <h2 class="h3 text-uppercase text-blue30w">I am the parent/guardian of a UA student</h2>
+                    <p class="card-text">Use this link if you are the parent or guardian of a current UA student. You will use 
+                        your Guest Center login.</em></p>
+                    <p class="card-link btn-arrow margin-align-bottom">Parent/Guardian login</p>
+
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+

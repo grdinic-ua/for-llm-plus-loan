@@ -1,0 +1,367 @@
+﻿@using PlusLoanCreditCheckAuth.Models.ViewModels
+@model FormViewModel
+
+@using Kendo.Mvc.UI
+@using PlusLoanCreditCheckAuth.Utilities
+
+@{
+    ViewBag.Title = "Credit Check Authorization";
+    Layout = Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@using (Html.BeginForm("CreditCheckAuth", "Form", FormMethod.Post))
+{
+    <div class="container-fluid formBackground">
+
+    <div class="container formContainer">
+
+    <div class="row formSectionBorder">
+        <div class="col-md-12 ">
+            <!--Title-->
+            <h2>CREDIT INQUIRY FORM</h2>
+            <hr />
+            <!--Subtitle-->
+            <p id="formSubtitle">Rev. 2021 | ATTN: LOAN TEAM
+            <p>
+        </div>
+    </div>
+
+    <!--Student Information-->
+    <div class="row formSectionBorder">
+
+        <div class="col-md-12">
+            <h3>STUDENT INFORMATION</h3>
+        </div>
+
+        <!--Last Name-->
+        <div class="col-md-5">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentLastName)
+                &nbsp;&nbsp;
+                @Html.ValidationMessageFor(m => m.AuthorizationForm.StudentLastName)
+
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentLastName, new { @class = "form-control" })
+            </div>
+        </div>
+        <!--First Name-->
+        <div class="col-md-5">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentFirstName)
+                &nbsp;&nbsp;
+                @Html.ValidationMessageFor(m => m.AuthorizationForm.StudentFirstName)
+
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentFirstName, new { @class = "form-control" })
+            </div>
+        </div>
+        <!--Middle Initial-->
+        <div class="col-md-2">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentMiddleInitial)
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentMiddleInitial, new { @class = "form-control" })
+            </div>
+        </div>
+        <!--Student ID-->
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentEmplId)
+                &nbsp;&nbsp;
+                @Html.ValidationMessageFor(m => m.AuthorizationForm.StudentEmplId)
+
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentEmplId, new { @class = "form-control",
+                    @placeholder ="eight digits, begins with '2' in most cases" })
+            </div>
+        </div>
+        <!--Arizona Email-->
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentEmail)
+                &nbsp;&nbsp;
+                @Html.ValidationMessageFor(m => m.AuthorizationForm.StudentEmail)
+
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentEmail, new { @class = "form-control",
+                    @placeholder ="xx@email.arizona.edu" })
+            </div>
+        </div>
+        <!--Phone Number-->
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AuthorizationForm.StudentPhone)
+                &nbsp;&nbsp;
+                @Html.ValidationMessageFor(m => m.AuthorizationForm.StudentPhone)
+
+                @Html.TextBoxFor(m => m.AuthorizationForm.StudentPhone, new { @class = "form-control" })
+            </div>
+        </div>
+
+    </div>
+
+    <!--Grad Plus or Parent Plus Borrower Info-->
+    <div class="row formSectionBorder">
+        <div class="col-md-12">
+
+            <h3>GRADUATE PLUS OR PARENT PLUS BORROWER INFORMATION </h3>
+
+            <!--Borrower Last Name-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerLastName)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerLastName)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerLastName, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower First Name-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerFirstName)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerFirstName)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerFirstName, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower Social Security Number-->
+            <!--** Developer, please encrypt this field **-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerSSN)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerSSN)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerSSN, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower Date of Birth-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerDateOfBirth)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerDateOfBirth)
+
+                    @(Html.Kendo().DatePickerFor(m => m.AuthorizationForm.BorrowerDateOfBirth)
+                        .HtmlAttributes(new {@class = "form-control"})
+                        .Format("MM/dd/yyyy")
+                        .Value("")
+                        .DateInput())
+
+                </div>
+            </div>
+            <!--Borrower Drivers License Number-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerDriversLicenseNo)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerDriversLicenseNo)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerDriversLicenseNo, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower Drivers License State Issued-->
+            <div class="col-md-3">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerStateIssued)
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerStateIssued)
+                    
+                    @Html.DropDownListFor(m => m.AuthorizationForm.BorrowerStateIssued,
+                        new List<SelectListItem>(Model.StateList), "-- Make Selection --",
+                        new {@class = "form-control"})
+                </div>
+            </div>
+            <!--Borrower Email Address-->
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerEmail)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerEmail)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerEmail, new { @class = "form-control",
+                        @placeholder = "enter your email address" })
+                </div>
+            </div>
+            <!--Borrower Street Address-->
+            <div class="col-md-12">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerStreetAddress)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerStreetAddress)
+
+                    <p>*You must enter your
+                        physical street address. The University of Arizona <b>will not complete a credit
+                            inquiry</b> with a P.O. Box address.</p>
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerStreetAddress, new { @class = "form-control",
+                        @placeholder = "please include apt number" })
+                </div>
+            </div>
+            <!--Borrower City-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerCity)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerCity)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerCity, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower State-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerState)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerState)
+                    
+                    @Html.DropDownListFor(m => m.AuthorizationForm.BorrowerState,
+                        new List<SelectListItem>(Model.StateList), "-- Make Selection --",
+                        new {@class = "form-control"})
+                </div>
+            </div>
+            <!--Borrower Zip Code-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerZipCode)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerZipCode)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerZipCode, new { @class = "form-control" })
+                </div>
+            </div>
+            <!--Borrower Home Phone Number-->
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AuthorizationForm.BorrowerPhone)
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerPhone)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerPhone, new { @class = "form-control" })
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 formSectionBorder">
+
+            <!--Document Upload-->
+            <h3>DOCUMENT FOR IDENTITY VERIFICATION</h3>
+            <h4>You must provide documentation for identity verification. Please attach a copy of
+                the front and back of your driver's license. (<em>Files must be less than 32 MB in size. No
+                    more than two maximum.</em>)
+            </h4>
+            <!--Driver's License File Upload-->
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label>Add Files:</label>
+                    <label><em>Accepted formats: doc, docx, pdf </em></label>
+                    <hr />
+
+                    @(Html.Kendo().Upload()
+                        .Name("files")
+                        .Async(a => a.AutoUpload(false))
+                        .Validation(validation =>
+                        {
+                            validation.AllowedExtensions(UploadDocs.UploadAllowedExtensions);
+                            validation.MaxFileSize(UploadDocs.UploadMaxFileSize);
+                        })
+                        )
+
+                    <hr />
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 formSectionBorder">
+
+            <!--Document Sign and Submit-->
+            <h3>SIGN DOCUMENT AND SUBMIT</h3>
+            <h4>Please check the box, enter your full legal name, and provide today's date.
+                Double check all of your responses for spelling and accuracy (especially for name, phone
+                number, SSN, and email fields). Finally, please click or tap the submit button.
+            </h4>
+            <!--Acknowledgement and consent for credit check, checkbox-->
+            <div class="input-group">
+                <div class="checkbox">
+                    <label>
+                        @Html.CheckBoxFor(m => m.AuthorizationForm.IsAuthorized)
+                        I authorize the University of Arizona Office of
+                        Scholarships and Financial Aid to generate a credit inquiry via the U.S. Department of
+                        Education to determine if I am credit approved for a Federal Direct PLUS Loan*.
+                    </label>
+                    <span id="valAuthorized" class="TextBold" style="color: red" />
+                </div>
+                <!--Disclaimer/Reminder about security/credit freeze, rendered as label for a disbaled checkbox in case OSFA wants to change this in the future to a 'please acknowledge this' field-->
+                <div class="checkbox disabled">
+                    <label>
+                        <em>*If you have placed a security/credit freeze on your credit file, you must remove it
+                            at Equifax and Transunion before you continue. This credit application will not
+                            be processed if you have a security/credit freeze at either of those two agencies.</em>
+                    </label>
+                </div>
+            </div>
+            <!--Borrower Signature Field-->
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label for="borrowerSignature">Signature</label>
+                    &nbsp;&nbsp;
+                    @Html.ValidationMessageFor(m => m.AuthorizationForm.BorrowerSignature)
+
+                    @Html.TextBoxFor(m => m.AuthorizationForm.BorrowerSignature, new { @class = "form-control",
+                        @placeholder = "Please enter your full legal name" })
+                </div>
+            </div>
+            <!--Borrower Signature Date-->
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label for="borrowerSignatureDate">Today's Date</label>
+                    @Html.TextBoxFor(m => m.AuthorizationForm.DateCreated, new { @class = "form-control", @disabled = "disabled"})
+                </div>
+            </div>
+            <div class="col-md-8">
+                @*<button type="submit" class="btn btn-primary my-1 ButtonCorners" title="This button submits the credit review form" onclick="return submitVal();">
+                    Submit for Credit Review
+                </button>*@
+                <input type="submit" value="Submit for Credit Review" class="btn btn-primary my-1 ButtonCorners" onclick="return submitVal();">
+            </div>
+            
+            <div class="col-md-8" style="height: 25px;">
+                <br/>
+            </div>
+
+        </div>
+
+    </div>
+
+    </div>
+    </div>
+
+}
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function() {
+            $("#AuthorizationForm_StudentPhone").mask("(999) 999-9999");
+            $("#AuthorizationForm_BorrowerPhone").mask("(999) 999-9999");
+            $("#AuthorizationForm_BorrowerSSN").mask("999-99-9999");
+        });
+
+        function submitVal() {
+            var valid = true;
+            $('#valAuthorized').html('');
+
+            if (!$('#AuthorizationForm_IsAuthorized').prop("checked")) {
+                valid = false;
+                $('#valAuthorized').html('You must authorize');
+            };
+            return valid;
+        };
+
+    </script>
+}

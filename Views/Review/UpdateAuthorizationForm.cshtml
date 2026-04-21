@@ -1,0 +1,438 @@
+﻿@using PlusLoanCreditCheckAuth.Utilities
+@model PlusLoanCreditCheckAuth.Models.ViewModels.UpdateFormViewModel
+
+@{
+    ViewBag.Title = "UpdateAuthorizationForm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("UpdateAuthorizationForm", "Review", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.AuthorizationForm.Id)
+    @Html.HiddenFor(m => m.AuthorizationForm.StatusDate)
+
+
+    @Html.HiddenFor(m => m.PreviousStatusId)
+
+    @Html.HiddenFor(m => m.CurrentUserNetId)
+    @Html.HiddenFor(m => m.CurrentUserRoleId)
+    @Html.HiddenFor(m => m.CurrentUserName)
+
+    <div class="container-fluid formBackground">
+
+    <section>
+
+    <!--Review Submission-->
+    <div class="container formContainer">
+
+    <!--Review Submission Label-->
+    <div class="row formSectionBorder">
+        <div class="col-md-10">
+            <span>
+                <h3>View Form Submission for @Html.Raw(Model.AuthorizationForm.StudentLastName),
+                    @Html.Raw(Model.AuthorizationForm.StudentFirstName)
+                </h3>
+            </span>
+        </div>
+        <div class="col-md-2">
+            @*<input type="button" name="PrintView" value="Print View"
+                   onclick="location.href='@Url.Action("PrintAuthorizationForm", "Review")'" />*@
+            <h3>
+                @Html.ActionLink(
+                    linkText: "Print View",
+                    actionName: "PrintAuthorizationForm",
+                    controllerName: "Review",
+                    routeValues: new
+                    {
+                        AuthorizationFormId = Model.AuthorizationForm.Id
+                    },
+                    htmlAttributes: new {target = "_blank"}
+                )
+            </h3>
+        </div>
+    </div>
+
+    <!--Review Submission Form Data-->
+    <div class="row formSectionBorder" id="reviewSubmissionSectionAlignment">
+    <div class="col-md-12">
+    <h3>STUDENT INFORMATION</h3>
+    <!--Student Last Name-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Student Last Name:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentLastName)
+            </span>
+        </div>
+    </div>
+    <!--Student First Name-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Student First Name:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentFirstName)
+            </span>
+        </div>
+    </div>
+    <!--Student M.I.-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Student Middle Initial:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentMiddleInitial)
+            </span>
+        </div>
+    </div>
+    <!--Student ID-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Student ID Number:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentEmplId)
+            </span>
+        </div>
+    </div>
+    <!--Student Arizona Email-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Student Arizona Email:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentEmail)
+            </span>
+        </div>
+    </div>
+    <!--Student Phone Number-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+            Student Phone Number:
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.StudentPhone)
+            </span>
+        </div>
+    </div>
+    <h3>GRADUATE PLUS OR PARENT PLUS BORROWER INFORMATION </h3>
+    <!--Borrower Last Name-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Last Name:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerLastName)
+            </span>
+        </div>
+    </div>
+    <!--Borrower First Name-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower First Name:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerFirstName)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Social Security Number-->
+    <!--** Developer, please encrypt this field **-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Social Security Number:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.DisplaySSN)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Date of Birth-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Date of Birth:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerDateOfBirth)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Drivers License Number-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Drivers License Number:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerDriversLicenseNo)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Drivers License State Issued-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Drivers License State:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerStateIssued)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Email Address-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Email Address:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerEmail)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Street Address-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Street Address:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerStreetAddress)
+            </span>
+        </div>
+    </div>
+    <!--Borrower City-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower City:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerCity)
+            </span>
+        </div>
+    </div>
+    <!--Borrower State-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower State:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerState)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Zip Code-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Zip Code:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerZipCode)
+            </span>
+        </div>
+    </div>
+    <!--Borrower Home Phone Number-->
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="reviewSubmissionDataLabel">
+                Borrower Phone Number:
+            </span>
+        </div>
+        <div class="col-sm-9">
+            <span class="reviewSubmissionDataField">
+                @Html.Raw(Model.AuthorizationForm.BorrowerPhone)
+            </span>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+    <!--Review Submission Document Viewer Button (Triggers Modal)-->
+    <div class="row formSectionBorder" id="reviewSubmissionSectionAlignment">
+        <div class="col-md-6">
+            <h3>DOCUMENT FOR IDENTITY VERIFICATION</h3>
+            <div class="card">
+
+                @foreach (var doc in Model.DocList)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="card manageRequestsDataField btn btn-link">
+
+                                <a href="@Url.Action("GetUploadedFile", "Review", new {id = @doc.UploadedDocId})" target="_blank">
+                                    @doc.FileName
+                                </a>
+
+                            </span>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <!--Review Submission Form Signature-->
+    <div class="row formSectionBorder" id="reviewSubmissionSectionAlignment">
+        <div class="col-md-12">
+            <h3>SIGN DOCUMENT AND SUBMIT</h3>
+            <!--Student Last Name-->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="reviewSubmissionDataLabel">
+                        Authorization:
+                    </span>
+                </div>
+                <div class="col-sm-9">
+                    <span class="reviewSubmissionDataField">
+                        @Html.CheckBoxFor(m => m.AuthorizationForm.IsAuthorized, new { disabled = "disabled"})
+                    </span>
+                </div>
+            </div>
+            <!--Student First Name-->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="reviewSubmissionDataLabel">
+                        Signature:
+                    </span>
+                </div>
+                <div class="col-sm-9">
+                    <span class="reviewSubmissionDataField">
+                        @Html.Raw(Model.AuthorizationForm.BorrowerSignature)
+                    </span>
+                </div>
+            </div>
+            <!--Student First Name-->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="reviewSubmissionDataLabel">
+                        Today's Date:
+                    </span>
+                </div>
+                <div class="col-sm-9">
+                    <span class="reviewSubmissionDataField">
+                        @Html.Raw(Model.AuthorizationForm.DateCreated.ToShortDateString())
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Review Submission Form Status-->
+    <div class="row formSectionBorder" id="reviewSubmissionSectionAlignment">
+        <div class="col-md-12">
+            <h3>REVIEW STATUS AND NOTES</h3>
+            <div>
+                <!--Status-->
+                <div class="col-sm-3">
+                    <span class="reviewSubmissionDataLabel">
+                        Status :
+                    </span>
+                </div>
+                <div class="col-sm-5">
+                    <div class="form-group">
+                        @Html.DropDownListFor(m => m.AuthorizationForm.StatusId,
+                            new List<SelectListItem>(Model.Statuses), ModelMetadata.FromLambdaExpression(m => m.AuthorizationForm.StatusId, ViewData).Watermark,
+                            new {@class = "form-control"})
+
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.AuthorizationForm.DateLastUpdated, "{0:MM/dd/yyyy}", new {@disabled = "disabled"})
+                    </div>
+                </div>
+                <br/>
+                <!--Notes-->
+                <div class="col-sm-3">
+                    <span class="reviewSubmissionDataLabel">
+                        Notes :
+                    </span>
+                </div>
+                <div class="col-sm-9">
+                    <div class="form-group">
+                        @Html.TextAreaFor(m => m.AuthorizationForm.Notes, new {@class = "form-control", @Rows = "5", @readonly = "readonly"})
+                        @Html.TextAreaFor(m => m.NewNotes,
+                            new
+                            {
+                                @class = "form-control", @Rows = "5", maxlength = "280",
+                                @placeholder = ModelMetadata.FromLambdaExpression(m => m.AuthorizationForm.Notes, ViewData).Watermark
+                            })
+
+                    </div>
+                </div>
+                <!--Submit Button-->
+                <div class="col-md-12" id="reviewSubmissionSubmitButton">
+                    
+                    <input type="button" name="Cancel" value="Close/Cancel Changes to Request" class="btn btn-primary my-4 ButtonCorners"
+                           onclick="location.href='@Url.Action("CancelChanges", "Review")'" />
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;                                
+
+                    <button type="submit" class="btn btn-primary my-4 ButtonCorners"
+                            title="This button submits the marketing request">
+                        Save Changes to Request
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+
+    </section>
+
+
+    </div>
+
+}

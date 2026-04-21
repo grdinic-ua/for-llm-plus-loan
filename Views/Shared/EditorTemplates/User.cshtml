@@ -1,0 +1,97 @@
+﻿@model PlusLoanCreditCheckAuth.Models.ViewModels.UserGridViewModel
+@using Kendo.Mvc.UI
+
+<style>
+    .LeftMargin {
+        margin-left: 10px;
+    }
+
+    .InputPadding {
+        padding-bottom: 10px;
+    }
+
+    .control-width {
+        width: 250px;
+    }
+</style>
+
+<div class="LeftMargin">
+    <h3>User</h3>
+</div>
+
+<br/>
+
+<div class="LeftMargin InputPadding">
+    <span class="TextBold">
+        Net Id
+    </span>
+</div>
+<div class="LeftMargin InputPadding">
+    @Html.TextBoxFor(m => m.NetId)
+    &nbsp;&nbsp;&nbsp;
+    <input type="button" id="btnFind" value="Find" />
+</div>
+
+<div class="LeftMargin">
+    <span class="TextBold">
+        First Name
+    </span>
+</div>
+<div class="LeftMargin InputPadding">
+    @Html.TextBoxFor(m => m.FirstName, null, new { @data_val = "true", @data_val_required = "required", @class="control-width"})
+    @Html.ValidationMessage("FirstName")
+</div>
+
+<div class="LeftMargin InputPadding">
+    <span class="TextBold">
+        Last Name
+    </span>
+</div>
+<div class="LeftMargin InputPadding">
+    @Html.TextBoxFor(m => m.LastName, new {@class="control-width"})
+    @*@Html.TextBoxFor(m => m.LastName, null, new {@data_val = "true", @data_val_required = "required"})
+    @Html.ValidationMessage("LastName")*@
+</div>
+
+<div class="LeftMargin">
+    <span class="TextBold">
+        Email
+    </span>
+</div>
+<div class="LeftMargin InputPadding">
+    @Html.TextBoxFor(m => m.Email, null, new { @data_val = "true", @data_val_required = "required", @class="control-width"})
+    @Html.ValidationMessage("Email")
+</div>
+
+<div class="LeftMargin InputPadding">
+    @Html.DropDownListFor(m => m.RoleIds, new List<SelectListItem>(ViewBag.Roles), new {multiple="multiple", @class="control-width"})
+</div>
+
+<div class="LeftMargin InputPadding">
+    <span class="TextBold">
+        Is Active
+    </span>
+</div>
+<div class="LeftMargin InputPadding">
+    @Html.CheckBoxFor(m => m.IsActive)
+</div>
+
+
+<script>
+
+    $("#btnFind").click(function (e) {
+        e.preventDefault();
+        var url = '@Url.Action("FindByNetId", "Manage")';
+        $.getJSON(url,
+            {
+                netId: $("#NetId").val() 
+            },
+            function (data) {
+                $("#LastName").val(data.LastName).change();
+                $("#FirstName").val(data.FirstName).change();
+                $("#Email").val(data.Email).change();
+            });
+    });
+
+</script>
+

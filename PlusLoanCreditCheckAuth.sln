@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlusLoanCreditCheckAuth", "PlusLoanCreditCheckAuth.csproj", "{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		DevWeb|Any CPU = DevWeb|Any CPU
+		Guest|Any CPU = Guest|Any CPU
+		Release|Any CPU = Release|Any CPU
+		ReleaseGuest|Any CPU = ReleaseGuest|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.DevWeb|Any CPU.ActiveCfg = DevWeb|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.DevWeb|Any CPU.Build.0 = DevWeb|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Guest|Any CPU.ActiveCfg = Guest|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Guest|Any CPU.Build.0 = Guest|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.ReleaseGuest|Any CPU.ActiveCfg = ReleaseGuest|Any CPU
+		{DB6DE0C4-BCDB-4CA5-8F21-10C8B49BB216}.ReleaseGuest|Any CPU.Build.0 = ReleaseGuest|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {922C72A1-61B1-47CD-82CB-9BAF1D0FB6E5}
+	EndGlobalSection
+EndGlobal

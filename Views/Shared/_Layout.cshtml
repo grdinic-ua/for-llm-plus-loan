@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes">
+    
+    <title>PLUS Loan Credit Check Authorization</title>
+
+    <!--Stylesheet-->
+    <link rel="stylesheet" type="text/css" href="~/Content/Site.css">
+
+
+    <!-- Latest icon font stylesheet -->
+    <link rel="stylesheet" href="https://cdn.digital.arizona.edu/lib/ua-brand-icons/v2.0.1/ua-brand-icons.min.css">
+    
+    <!-- Compiled and minified UA Bootstrap CSS, icon font not included -->
+    <link rel="stylesheet" href="https://cdn.uadigital.arizona.edu/lib/ua-bootstrap/v1.0.0-beta.29/ua-bootstrap.min.css">
+    
+    @*<link rel="stylesheet" href="~/Content/bootstrap.min.css" />*@
+    
+    <link rel="stylesheet" href="~/Content/Kendo/kendo.bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/Kendo/kendo.common.min.css" />
+
+
+    <script src="~/Scripts/jquery-3.3.1.js"></script>
+
+    <!-- Latest compiled and minified JavaScript -->
+    @*<script src="https://cdn.uadigital.arizona.edu/lib/ua-bootstrap/v1.0.0-beta.29/ua-bootstrap.min.js"></script>*@
+  
+    
+    @*<script src="~/Scripts/umd/popper.min.js"></script>*@
+
+    @*<script src="~/Scripts/bootstrap.min.js"></script>*@
+    <script src="~/Scripts/jquery.maskedinput.min.js"></script>
+
+    <script src="~/Scripts/jquery.validate.js" type="text/javascript"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.js" type="text/javascript"></script>
+    
+    <script src="~/Scripts/Kendo/kendo.all.min.js" type="text/javascript"></script>
+    <script src="~/Scripts/Kendo/kendo.aspnetmvc.min.js" type="text/javascript"></script>
+    
+</head>
+
+<body>
+    
+    <!--Header-->
+    <header class="l-arizona-header bg-red" id="region_header_ua">
+        <section class="container l-container">
+            <div class="row">
+                <!--University of Arizona Logo-->
+                <a href="http://www.arizona.edu" title="The University of Arizona homepage" class="arizona-logo">
+                    <img alt="The University of Arizona Wordmark Line Logo White"
+                         src="https://cdn.uadigital.arizona.edu/logos/v1.0.0/ua_wordmark_line_logo_white_rgb.min.svg"
+                         class="arizona-line-logo">
+                </a>
+                <!--Web Auth Info: If the user is signed in display the Person's Name or netId, Else display a sign in link-->
+                <h5 class="navbar-text navbar-right" id="pageWebAuthLabel">
+                    Signed in as: @Html.Raw((string) ViewBag.NetId)
+                </h5>
+            </div>
+        </section>
+    </header>
+
+    <!--Row for OSFA Logo and Nav Links-->
+    <div class="container-fluid l-container pageLogoNavContainer">
+        <!--Partner Logo-->
+        <div class="row">
+            <div class="col-sm-6">
+                <a href="https://financialaid.arizona.edu/">
+                    <img
+                        src="https://financialaid.arizona.edu/sites/financialaid.arizona.edu/files/UA_FSO_FinancialAid_WebHeader%20%281%29.png"
+                        alt="Scholarships and Financial Aid | Home"></a>
+            </div>
+            <!--Page NavBar, using a dropdown for Admin functionality-->
+            <div id="utility_links">
+                <ul>
+                    <li><a href="@Url.Action("Index", "Home")">Home</a></li>
+                    @if (ViewBag.DisplayMenu != null)
+                    {
+                        if (ViewBag.DisplayMenu)
+                        {
+                            <li><a href="@Url.Action("ReviewForms", "Review")">Review Forms</a></li>
+                            <li><a href="@Url.Action("RolesAndUsers", "Manage")">Manage Roles</a></li>
+                        }
+                    }
+                    <li><a href="@Url.Action("Logout", "Home")">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Page Label-->
+    <div class="container-fluid text-white bg-azurite sans text-uppercase bg-trilines p-4">
+
+        <h3 id="pageLabelHeadingText">@Html.Raw((string) ViewBag.HeadingText)</h3>
+        <span>
+            <!--The <p> tag here blurs the background over the background image for readability-->
+            @Html.Raw((string) ViewBag.HeadingDesc)
+        </span>
+
+    </div>
+
+@RenderBody()
+
+
+<!--Footer-->
+
+    <footer id='pageFooterBackground'>
+
+        <nav class="nav">
+
+            <div class="container-fluid" id="pageFooterContainer">
+                <a href="https://financialaid.arizona.edu/" title="Scholarships and Financial Aid | Home" rel="home">
+                    <img src="https://financialaid.arizona.edu/sites/financialaid.arizona.edu/files/UA_FSO_FinancialAid_WebHeader%20%281%29.png"
+                         id="pageFooterContent" alt="Scholarships and Financial Aid | Home" height="100" width="275">
+                </a>
+                <br>
+                © 2020 Arizona Board of Regents.
+                <a href="https://www.arizona.edu/information-security-privacy"
+                   target="_blank">Information Security & Privacy.
+                </a> Website developed by
+                <a href="https://sasg.arizona.edu" target="_blank">
+                    Student Admin Systems Group.
+                </a>
+                <br>
+            </div>
+
+        </nav>
+
+    </footer>
+
+@RenderSection("scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+﻿@model PlusLoanCreditCheckAuth.Models.ViewModels.RolesAndUsersViewModel
+
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "RolesAndUsers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <div>
+
+        <div class="container-fluid">
+
+            <!--Begin Main Content-->
+
+            <!-- List group - Collapse (Toggles visibility of this content with classes and a Bootstrap JavaScript plugin)-->
+
+            <div class="row">
+
+                <!-- Left Nav (2pt Col Grid)-->
+                <div class="container-fluid col-md-2">
+
+                    <div class="list-group" id="myList" role="tablist">
+                        <a class="list-group-item list-group-item-action" data-toggle="list" href="#roles"
+                            role="tab">Roles</a>
+                        <a class="list-group-item list-group-item-action active" data-toggle="list" href="#users"
+                            role="tab">Users</a>
+
+                    </div>
+                </div>
+
+                <!-- Tab Panes (10pt Col Grid)-->
+                <div class="card col-md-10">
+                    <div class="tab-content">
+
+                        <!--Begin Roles Pane-->
+                        <div class="tab-pane" id="roles" role="tabpanel" style="margin-top: 1rem;">
+
+                            <!--Roles Table (sets table to width of column & mobile device responsiveness)-->
+                            <div class="container-fluid table-responsive">
+
+                                <!-- Roles Table Title-->
+                                <div class="row">
+                                    <div class="col-sm-7">
+                                        <label>
+                                            <h5 class="card-title">Roles</h5>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <hr />
+                                
+                                @(Html.Kendo().Grid(@Model.Roles)
+                                    .Name("Roles")
+                                    .NoRecords("no users found")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.Desc).HeaderTemplate("<b>Roles</b>");
+                                        columns.Bound(c => c.Count).HeaderTemplate("<b>Count</b>");
+                                    })
+                                    .DataSource(datasource => datasource
+                                        .Ajax()
+                                        .Read(read => read.Action("GetRoleUserCounts", "Manage"))
+                                    )
+
+                                )
+
+                                <hr />
+
+                            </div>
+
+                        </div>
+
+                        <!--Manage Users-->
+                        <div class="tab-pane active" id="users" role="tabpanel" style="margin-top: 1rem;">
+
+                            <div class=" container-fluid table-responsive">
+
+                                @*<table class="table table-hover table-bordered table-sm">*@
+
+                                    <div class="row">
+                                        <div class="col-sm-7">
+                                            <label for="usersLookup">
+                                                <h5 class="card-title">Users</h5>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+                                
+                                    @(Html.Kendo().Grid<PlusLoanCreditCheckAuth.Models.ViewModels.UserGridViewModel>()
+                                        .Name("Users")
+                                        .NoRecords("no users found")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(c => c.UserId).Hidden();
+                                            columns.Bound(c => c.FullName);
+                                            columns.Bound(c => c.NetId);
+                                            columns.Bound(c => c.Email);
+                                            columns.Bound(c => c.Roles);
+                                            columns.Bound(c => c.RoleIds).Hidden();
+                                            columns.Bound(c => c.IsActive).ClientTemplate("<input type='checkbox' #= IsActive ? checked='checked' : '' # />");
+                                            columns.Command(commands =>
+                                            {
+                                                commands.Edit();
+                                                commands.Destroy();
+                                            }).Width(200);
+                                        })
+                                        .Pageable(p => { p.PageSizes(new int[] { 5, 10, 15, 20 }); })
+                                        .Selectable()
+                                        .Sortable()
+                                        .Filterable()
+                                        .Editable(editable => editable.Mode(GridEditMode.PopUp).TemplateName("User"))
+                                        .ToolBar(toolbar => toolbar.Create().Text("Add new user"))
+                                        .DataSource(datasource => datasource
+                                            .Ajax()
+                                            .Model(model =>
+                                            {
+                                                model.Id(c => c.UserId);
+                                                model.Field(c => c.UserId).Editable(false);
+                                            })
+                                            .Events(events => events.Sync("refreshGrid"))
+                                            .Read(read => read.Action("GetUserList", "Manage"))
+                                            .Update(update => update.Action("UserUpdate", "Manage"))
+                                            .Create(create => create.Action("UserCreate", "Manage"))
+                                            .Destroy(destroy => destroy.Action("UserDelete", "Manage"))
+                                        )
+
+                                    )
+
+                                <script>
+                                    function refreshGrid(e) {
+                                        this.read();
+                                        $('#Roles').data("kendoGrid").dataSource.read();
+                                        $('#Roles').data("kendoGrid").refresh();
+                                    }
+                                </script>
+
+                                @*</table>*@
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--***********End Container for the body of the page***********-->
+    </div>
+
+    <!--Page Break Series for Mobile View-->
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function () {
+
+
+        });
+
+
+
+
+    </script>
+}
